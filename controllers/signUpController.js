@@ -1,6 +1,7 @@
 import { body, validationResult, matchedData } from "express-validator"
 import bcrypt from "bcryptjs"
 import passport from "passport"
+import { insertUser } from "../queries.js"
 
 // custom error messages
 const emailErr = "Provide e-mail in the form of 'name@provider.tld' "
@@ -44,8 +45,7 @@ const signUpControllerPost = [
     const { email, password } = matchedData(req);
     try {
         const hashedPassword = await bcrypt.hash(password, 10)
-        console.log("No errors! ")
-        console.log(email, password, hashedPassword)
+        await insertUser(email, hashedPassword)
     } catch(err) {
         return next(err)
     }
