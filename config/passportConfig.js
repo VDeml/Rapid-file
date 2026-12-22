@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import passport from "passport";
-import { Strategy as LocalStrategy} from "passport-local"
-
+import { Strategy as LocalStrategy } from "passport-local"
+import { searchUserByEmail, searchUserById } from "../queries.js";
 
 passport.use(
   new LocalStrategy(
@@ -9,9 +9,7 @@ passport.use(
     { usernameField: "email" },
     async (email, password, done) => {
     try {
-      const { rows } = await searchUserByEmail(email);
-      const user = rows[0];
-
+      const user = await searchUserByEmail(email);
       if (!user) {
         return done(null, false, { message: "Incorrect e-mail" });
       }
@@ -32,8 +30,7 @@ passport.serializeUser((user, done) => {
 
 passport.deserializeUser(async (id, done) => {
   try {
-    const { rows } = await searchUserById(id);
-    const user = rows[0];
+    const user= await searchUserById(id);
     done(null, user);
   } catch(err) {
     done(err);

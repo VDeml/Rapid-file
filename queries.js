@@ -9,4 +9,22 @@ async function insertUser(email, password) {
   });
 }
 
-export { insertUser }
+async function searchUserByEmail(email) {
+  const user = await prisma.user.findUnique({
+    where: {
+      email: email
+    }
+  })
+  return user;
+}
+
+async function searchUserById(id) {
+    const user = await prisma.user.findUnique({
+    where: {
+      id: id
+    }
+  })
+  return user;
+}
+
+export { insertUser, searchUserByEmail, searchUserById }
