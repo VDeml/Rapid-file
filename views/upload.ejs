@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log-in</title>
+</head>
+<body>
+  <header>
+    <nav><%- include("./partials/navbar", {links: links}) %></nav>
+  </header>
+  <main>
+    <% if(currentUser) { %>
+      <h1>Upload a file!</h1>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="fileUpload">Upload a file</label>
+        <input type="file" id="fileUpload" name="fileUpload" />
+        <button>UPLOAD</button>
+      </form>
+    <% } %>
+    <% if(!currentUser) { %>
+      <h1>Log in first!!</h1>
+      <a href="/log-in">Log in</a>
+    <% } %>
+    
+  </main>
+</body>
+</html>

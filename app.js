@@ -16,6 +16,7 @@ import indexRouter from "./routes/indexRouter.js";
 import signUpRouter from "./routes/signUpRouter.js";
 import logInRouter from "./routes/logInRouter.js"
 import logOutRouter from "./routes/logOutRouter.js"
+import uploadRouter from "./routes/uploadRouter.js"
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +31,7 @@ app.locals.links = [
     { href: "/", text: "Home" },
     { href: "/sign-up", text: "Create a new accout" },
     { href: "/log-in", text: "Log in" },
+    { href: "/upload", text: "Upload" },
 ];
 
 app.use(
@@ -65,6 +67,7 @@ app.use("/", indexRouter);
 app.use("/sign-up", signUpRouter);
 app.use("/log-in", logInRouter);
 app.use("/log-out", logOutRouter);
+app.use("/upload", uploadRouter);
 
 const PORT = process.env.PORT || 3000
 
