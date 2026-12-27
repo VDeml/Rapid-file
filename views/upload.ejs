@@ -10,12 +10,74 @@
   </header>
   <main>
     <% if(currentUser) { %>
+      <h1>Create a folder</h1>
+      <form action="/upload/folder<%= folderId ? `/${folderId}` : "" %>" method="post">
+        <label for="folderUpload">Folder name</label>
+        <input id="folderUpload" name="folderUpload">
+        <button>Upload Folder</button>
+      </form>
+
+      <hr>
+    
+      <% if(folders) { %>
+        <h2>Existing folders:</h2>
+        <% if(folderId) { %>
+            <h2>Of the parent folder: <%= folderId %></h2>
+        <% } %>
+        <ul>
+            <% folders.forEach((folder) => { %>
+                <h3><%= folder.id %></h3>
+                <a href="/upload/folder/<%= folder.id %>">
+                <h3><%= folder.name %></h3>
+                </a>
+                <h6><%= folder.userId %></h6>
+                <form action="/upload/update-folder/<%= folder.id %>" method="post">
+                    <input name="folderUpdate" />
+                    <button>Rename folder</button>
+                </form>
+                <form action="/upload/delete-folder/<%= folder.id %>" method="post">
+                    <button>PRESSING THIS BUTTON WILL DELETE THE FOLDER PERMANENTLY</button>
+                </form>
+                <hr>
+            <% }) %>
+        </ul>
+      <% } %>
+      <hr>
+      <% if(files) { %>
+        <h2>Existing files:</h2>
+        <ul>
+            <% files.forEach((file) => { %>
+                <h3><%= file.id %></h3>
+                <h3><%= file.originalName %></h3>
+                <a href="/file/<%= file.id %>">
+                    <h3><%= file.storedName %></h3>
+                </a>
+                 
+                <h6><%= file.userId %></h6>
+                <form action="/upload/delete-file/<%= file.id %>" method="post">
+                    <button>PRESSING THIS BUTTON WILL DELETE THE File</button>
+                </form>
+                <hr>
+            <% }) %>
+        </ul>
+      <% } %>
+      <% if(superiorFolder) { %>
+        <% if(superiorFolder.parentFolderId) { %>
+            <a href="/upload/folder/<%= superiorFolder.parentFolderId %>">Go one up</a>
+        <% } else { %>
+            <a href="/upload">Go one up</a>
+        <% } %>
+      <% } %>
+      <hr>
+
       <h1>Upload a file!</h1>
-      <form action="/upload" method="post" enctype="multipart/form-data">
+      <form action="/upload/file<%= folderId ? `/${folderId}` : "" %>" method="post" enctype="multipart/form-data">
         <label for="fileUpload">Upload a file</label>
         <input type="file" id="fileUpload" name="fileUpload" />
-        <button>UPLOAD</button>
+        <button>UPLOAD file</button>
       </form>
+
+      
     <% } %>
     <% if(!currentUser) { %>
       <h1>Log in first!!</h1>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log-in</title>
+</head>
+<body>
+  <header>
+    <nav><%- include("./partials/navbar", {links: links}) %></nav>
+  </header>
+  <main>
+    <% if(currentUser) { %>    
+      <% if(file) { %>
+        <h2>File details:</h2>
+        <h3>File Id:</h3>
+        <span><%= file.id %></span>
+        <h3>Original name:</h3>
+        <span><%= file.originalName %></span>
+        <h3>Stored name:</h3>
+        <span><%= file.storedName %></span>
+        <h3>File size:</h3>
+        <span><%= file.size %></span>
+        <h3>Mime type:</h3>
+        <span><%= file.mimeType %></span>
+        <h3>Time uploaded:</h3>
+        <span><%= file.uploadedAt %></span>    
+
+        <h3>Owner ID:</h3>
+        <span><%= file.userId %></span>
+        <form action="/upload/delete-file/<%= file.id %>" method="post">
+            <button>PRESSING THIS BUTTON WILL DELETE THE File</button>
+        </form>
+        <hr>
+      <% } %>
+    <% } %>
+    <% if(!currentUser) { %>
+      <h1>Log in first!!</h1>
+      <a href="/log-in">Log in</a>
+    <% } %>
+    
+  </main>
+</body>
+</html>

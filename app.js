@@ -17,6 +17,8 @@ import signUpRouter from "./routes/signUpRouter.js";
 import logInRouter from "./routes/logInRouter.js"
 import logOutRouter from "./routes/logOutRouter.js"
 import uploadRouter from "./routes/uploadRouter.js"
+import fileDetailRouter from "./routes/fileDetailRouter.js";
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -68,6 +70,7 @@ app.use("/sign-up", signUpRouter);
 app.use("/log-in", logInRouter);
 app.use("/log-out", logOutRouter);
 app.use("/upload", uploadRouter);
+app.use("/file", fileDetailRouter)
 
 const PORT = process.env.PORT || 3000
 
